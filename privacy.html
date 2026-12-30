@@ -37,14 +37,14 @@
 </head>
 <body>
   <div class="card">
-    <div class="brand"><img src="icon.png" alt=""><div><h1>Privacy Policy</h1><p class="updated">Second Brain Map · Last updated 25 October 2026</p></div></div>
+    <div class="brand"><img src="icon.png" alt=""><div><h1>Privacy Policy</h1><p class="updated">Second Brain Map · Last updated 30 December 2026</p></div></div>
 
     <p class="lang">This policy is in English and applies to every language version of the app. Політика конфіденційності англійською; вона стосується всіх мовних версій програми. Политика конфиденциальности на английском; она относится ко всем языковым версиям приложения.</p>
 
     <p>Second Brain Map ("Brain Map", "the app") is made by Rinat Maltsev. In short: <b>the app collects no data. There are no accounts, ads, analytics or tracking, all of the AI runs on your iPhone, and your notes stay on your device and in your own iCloud.</b> The developer can't read them.</p>
 
     <h2>Your notes</h2>
-    <p>Everything you capture (text, voice notes and their transcripts, photos and the text recognized in them, links, tags, titles, summaries, connections and reminders) is stored <b>on your iPhone</b>. If you turn on iCloud sync, the app copies it through Apple's iCloud (CloudKit) to <b>your private iCloud database</b>, so it's available on your other devices. Only your Apple Account can read that database; the developer has no access to it. Apple's privacy policy applies to iCloud.</p>
+    <p>Everything you capture (text, voice notes and their transcripts, photos and scanned documents and the text recognized in them, files you attach, links, tags, titles, summaries, connections and reminders) is stored <b>on your iPhone</b>. If you turn on iCloud sync, the app copies it through Apple's iCloud (CloudKit) to <b>your private iCloud database</b>, so it's available on your other devices. Only your Apple Account can read that database; the developer has no access to it. Apple's privacy policy applies to iCloud.</p>
 
     <h2>Sharing with friends and family</h2>
     <p>You can choose to share a note or a project with people you invite. Brain Map then uses Apple's iCloud sharing (CloudKit): the shared note or project, with its notes and tasks, is stored in your iCloud and made available to the people you invited, with the permission you chose (view only or can make changes). They see it in their own copy of Brain Map. You can remove people or stop sharing at any time; anyone can leave something shared with them. Nothing is ever shared unless you invite someone, there is no public profile or feed, and the developer can't see shared content either.</p>
@@ -56,11 +56,12 @@
     <p>Brain Map's "AI" runs entirely <b>on your iPhone</b>:</p>
     <ul>
       <li><b>Voice</b>: what you say is turned into text by Apple's on-device speech recognition. When your iPhone can't recognize your language on the device, Apple's speech recognition service transcribes it instead (Apple's privacy policy applies, and the app tells you when this happens). Your audio is never sent to the developer.</li>
-      <li><b>Photos</b>: text in photos is recognized on your iPhone (Apple's Vision framework).</li>
+      <li><b>Meetings</b>: in meeting mode the app records the meeting's audio (also with the screen locked) and keeps it with the note, <b>on your iPhone and in your own iCloud</b> if sync is on, like your photos and files. It is transcribed on your iPhone wherever your language is supported there; otherwise Apple's speech recognition service transcribes it (the note says so). Summaries are written by Apple Intelligence's on-device model where it's available. Recordings are never sent to the developer or to any third-party service. Make sure the people you record agree to it.</li>
+      <li><b>Photos, scans and files</b>: text in photos, scanned pages and attached PDFs is recognized on your iPhone (Apple's Vision and PDFKit frameworks); text files are read on your iPhone. What a photo shows (such as "receipt" or "whiteboard", so search can find it) and QR codes or barcodes in it are recognized on your iPhone too.</li>
       <li><b>Titles, tags, links between notes, search by meaning</b>: computed on your iPhone with Apple's NaturalLanguage framework and, where available, Apple Intelligence's on-device model.</li>
       <li><b>Ask</b>: questions are answered from your notes on your iPhone. Written answers use Apple Intelligence's on-device model where it's available.</li>
     </ul>
-    <p>No note, recording, photo or question is sent to the developer or to any third-party AI service.</p>
+    <p>No note, recording, photo, scan, file or question is sent to the developer or to any third-party AI service.</p>
 
     <h2>Links</h2>
     <p>When you save a link, your iPhone loads that page <b>directly from its website</b> to get its title and preview image, the same way Safari would. Nothing goes through the developer. The website's own privacy policy applies to that request.</p>
@@ -68,8 +69,14 @@
     <h2>Widgets, Siri and the share sheet</h2>
     <p>Widgets show your recent notes from a small file kept on your iPhone, in the app's private storage. Notes you add from the share sheet, Siri, Shortcuts or Control Center are queued on your iPhone until Brain Map files them. None of this leaves your device (except through your own iCloud sync, as above).</p>
 
+    <h2>Spotlight</h2>
+    <p>So you can find your notes and projects from your iPhone's search, Brain Map adds their titles, text and tags to the iPhone's own search index (Spotlight). This index is kept by iOS <b>on your iPhone</b>; it isn't synced or sent to the developer. Archived notes, locked notes and example notes are left out. You can turn this off in Brain Map's Settings ("Show notes in Spotlight"), which removes everything Brain Map added to the index.</p>
+
+    <h2>Locked notes and encryption</h2>
+    <p>You can lock any note that isn't shared. A locked note's text, photo, tags and attached files are <b>encrypted on your iPhone</b> (AES-256-GCM) before they're stored or synced, so your iCloud holds only ciphertext and Apple can't read it. The encryption key is created on your iPhone and kept in your <b>iCloud Keychain</b>, which is end-to-end encrypted, so your other devices signed in to the same Apple ID can open locked notes; the developer never has it. Locked notes open only with Face ID, Touch ID or your device passcode (Face ID data never leaves Apple's Secure Enclave and Brain Map never sees it), and lock again when you leave the app or after a short time. They're left out of Spotlight, widgets, search, Ask, the map's suggestions, notifications and the calendar. What stays readable: the note's title (unless you hide it), its dates, project, task and reminder times and links to other notes. Limits: anyone who knows your device passcode can open them; if you turn iCloud Keychain off, they open only on the device that locked them; and if the key is lost, nobody — including the developer — can recover them, so export them from time to time. Optionally, Brain Map itself can ask for Face ID when it opens. While a locked note is open, a file or photo you view from it is decrypted into a protected temporary folder on your iPhone, which is deleted when the note locks again.</p>
+
     <h2>Permissions</h2>
-    <p>Brain Map asks for the microphone and speech recognition (voice notes and voice questions), the camera (photo notes), notifications (reminders you set) and calendars (only if you turn on a calendar feature) only when you first use those features. Everything else works without them, and you can change them any time in Settings.</p>
+    <p>Brain Map asks for the microphone and speech recognition (voice notes, meeting recordings and voice questions), the camera (photo notes and the document scanner), notifications (reminders you set), calendars (only if you turn on a calendar feature) and Face ID (only when you lock a note or turn on the app lock) only when you first use those features. Everything else works without them, and you can change them any time in Settings.</p>
 
     <h2>No tracking, ads or analytics</h2>
     <p>The app contains no advertising, analytics, crash-reporting or tracking code, doesn't use the advertising identifier, and has no server of its own. In the App Store's terms: <b>Data Not Collected</b>.</p>
@@ -78,7 +85,7 @@
     <p>The app is suitable for all ages. It doesn't collect personal information from anyone, including children.</p>
 
     <h2>Exporting and deleting your data</h2>
-    <p>You can export all your notes as Markdown or JSON from the app's Settings. Delete any note in the app; deleting it on one device removes it from your iCloud and your other devices. To remove everything, delete the app, and delete its iCloud data under Settings › Apple Account › iCloud › Manage Storage.</p>
+    <p>You can export all your notes as Markdown or JSON from the app's Settings, and a note or a project as a PDF. Exports are made on your iPhone and go only where you send or save them; the temporary file is deleted when you close the export (or the next time Brain Map opens). If you choose to include locked notes in an export, their content is in it unencrypted. Delete any note in the app; deleting it on one device removes it from your iCloud and your other devices. To remove everything, delete the app, and delete its iCloud data under Settings › Apple Account › iCloud › Manage Storage.</p>
 
     <h2>Changes</h2>
     <p>If this policy changes, the new version will be posted on this page with a new date.</p>
